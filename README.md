@@ -86,3 +86,7 @@ print("phase-optimal", exhaustive_search(t).summed_phase)
 
 Python 3.13.5, NumPy 2.2.6, SciPy 1.16.0, mpmath 1.3.0, Matplotlib 3.10.3, pyqsp 0.2.0,
 PennyLane 0.45.0, Qiskit 2.5.1, GNU Octave 11.3.0 and QSPPACK at commit 7bc7b76.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
