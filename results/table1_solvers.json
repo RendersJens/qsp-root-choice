@@ -1,0 +1,2387 @@
+{
+ "qsppack_commit": "7bc7b7622e05039e4c2cdda7d5739e99c3752be6",
+ "targets": [
+  {
+   "target": "threshold",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.608868829364461,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.608868829364459,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.608868830321401,
+     "match_distance": 7.986296068906995e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.6088688293651945,
+     "match_distance": 6.057376822354854e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.608868829365378,
+     "match_distance": 7.016609515630989e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.608868829364109,
+     "match_distance": 3.907985046680551e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.608868829364459,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "threshold",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.589373512675813,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.589373512675813,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.589373513715945,
+     "match_distance": 9.099447861871113e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.58937351267668,
+     "match_distance": 5.093703236980218e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.589373512675813,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.58937351267575,
+     "match_distance": 3.4638958368304884e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.589373512675813,
+     "match_distance": 2.220446049250313e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "threshold",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.57281450036842,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.572814500368418,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.57281449547667,
+     "match_distance": 3.6685965376648255e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.572814500369239,
+     "match_distance": 3.2440716779547074e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.57281450036842,
+     "match_distance": 2.220446049250313e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.572814500368562,
+     "match_distance": 4.725109192804666e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.572814500368418,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "threshold",
+   "degree": 21,
+   "root_choices": 1024,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 14.591808637777593,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 14.591808637777596,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 14.591808634528851,
+     "match_distance": 1.624096190866453e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 14.591808637778417,
+     "match_distance": 3.079758670310184e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 14.591808637777595,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 14.591808637777657,
+     "match_distance": 1.341149413747189e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 14.591808637777595,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "sin",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.4553462726633,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.455346272663302,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.455346271424936,
+     "match_distance": 1.2300063190195942e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.45534627266448,
+     "match_distance": 5.855316231873076e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.455346272663302,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.455346272663435,
+     "match_distance": 2.1183055309847987e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.455346272663302,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "sin",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.21773015728466,
+     "match_distance": 1.9984014443252818e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.21773015728466,
+     "match_distance": 1.7763568394002505e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "does not reproduce p",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.2177301567044,
+     "match_distance": 9.585654492383355e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.217730157283896,
+     "match_distance": 3.7703173916270316e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.217730157284658,
+     "match_distance": 1.9984014443252818e-15,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.21773015728475,
+     "match_distance": 6.772360450213455e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.217730157284612,
+     "match_distance": 9.636735853746359e-14,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "sin",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.266690019328276,
+     "match_distance": 2.6645352591003757e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.26669001932828,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.266690019140409,
+     "match_distance": 5.865956609341083e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.266690019328951,
+     "match_distance": 3.481659405224491e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.266690019328276,
+     "match_distance": 1.7763568394002505e-15,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.266690019329186,
+     "match_distance": 5.444533712761768e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.266690019351056,
+     "match_distance": 1.4001688697362624e-11,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "sin",
+   "degree": 21,
+   "root_choices": 1024,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 14.413538429853524,
+     "match_distance": 2.886579864025407e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 14.413538429853524,
+     "match_distance": 2.6645352591003757e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 14.366504120666969,
+     "match_distance": 0.3876163878910712,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 3.848588114863105e-13
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 14.41353842328259,
+     "match_distance": 2.4636939155442406e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 14.41353842985373,
+     "match_distance": 1.6275869541004795e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 14.413538429853528,
+     "match_distance": 2.220446049250313e-15,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 14.413538429853585,
+     "match_distance": 1.318944953254686e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 14.413538430111753,
+     "match_distance": 1.344926392476964e-10,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "inverse",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.535419877703277,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.535419877703276,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.535419877700599,
+     "match_distance": 2.8976820942716586e-12,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.535419877704388,
+     "match_distance": 7.758238496080594e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.535419877703276,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.5354198777033226,
+     "match_distance": 6.261657858885883e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.5354198777032755,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "inverse",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.479889392034305,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.479889392034307,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.479889391971083,
+     "match_distance": 1.582352027185152e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.479889392035046,
+     "match_distance": 3.5349501104064984e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.479889392034307,
+     "match_distance": 2.220446049250313e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.479889392034071,
+     "match_distance": 1.3655743202889425e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.479889392034348,
+     "match_distance": 3.419486915845482e-14,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "inverse",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.594805415226126,
+     "match_distance": 1.7763568394002505e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.594805415226126,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.5948054222492,
+     "match_distance": 3.0340712164900197e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.59480541522709,
+     "match_distance": 4.2010839251815923e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.594805415226126,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.594805415226357,
+     "match_distance": 1.021405182655144e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.594805415200122,
+     "match_distance": 1.1756817741570558e-11,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "inverse",
+   "degree": 21,
+   "root_choices": 1024,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 14.732220371312104,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 14.7322203713121,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 14.73222036811558,
+     "match_distance": 1.6731953600412908e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 14.732220371312986,
+     "match_distance": 3.3573144264664734e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 14.732220371312101,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 14.73222037131199,
+     "match_distance": 5.3734794391857577e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 14.73222037147357,
+     "match_distance": 6.221556603236422e-11,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "arcsin",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.725249011288901,
+     "match_distance": 3.3148794820192506e-10,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.725249011288902,
+     "match_distance": 3.3148794820192506e-10,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 6.119368800687587,
+     "match_distance": 0.471097737827157,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 4.440892098500626e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.275443730368972,
+     "match_distance": 1.6006049818884094e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.725249011289777,
+     "match_distance": 3.315050456365043e-10,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.725249011289417,
+     "match_distance": 3.3149749611993684e-10,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.725249011288927,
+     "match_distance": 3.314277741139904e-10,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.725249011288902,
+     "match_distance": 3.3148817024653e-10,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "arcsin",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.86557518423508,
+     "match_distance": 3.697820050163614e-09,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.86557518423508,
+     "match_distance": 3.697819828119009e-09,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 9.252013672895725,
+     "match_distance": 0.4597968385999054,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 9.159339953157541e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.414890806001099,
+     "match_distance": 2.366523421670763e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.865575184235956,
+     "match_distance": 3.6978247131003172e-09,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.865575184235599,
+     "match_distance": 3.697822492654268e-09,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.865575184235253,
+     "match_distance": 3.697858019791056e-09,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.86557518423508,
+     "match_distance": 3.697819828119009e-09,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "arcsin",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 12.006800070750304,
+     "match_distance": 4.218847493575595e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 12.006800070750304,
+     "match_distance": 2.6645352591003757e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 12.388750366339584,
+     "match_distance": 0.4533067046993593,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 7.882583474838611e-15
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.555906489912845,
+     "match_distance": 1.50401779919207e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 12.00680007075118,
+     "match_distance": 5.164757510556228e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 12.006800070750822,
+     "match_distance": 2.793321129956894e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 12.006800070750845,
+     "match_distance": 2.544631172440859e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 12.006800070750304,
+     "match_distance": 2.6645352591003757e-15,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "arcsin",
+   "degree": 21,
+   "root_choices": 1024,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 15.14824841853329,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 15.148248418533289,
+     "match_distance": 1.5543122344752192e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 15.527294989598168,
+     "match_distance": 0.4491087712669595,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 4.601319325558961e-13
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 14.697284421809545,
+     "match_distance": 1.0049454601812613e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 15.148248418534164,
+     "match_distance": 4.845013279464183e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 15.148248418533807,
+     "match_distance": 2.5357493882438575e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 15.148248418533132,
+     "match_distance": 7.194245199571014e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 15.148248418533289,
+     "match_distance": 1.7763568394002505e-15,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "amplification",
+   "degree": 9,
+   "root_choices": 32,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.720290384898044,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.720290384898044,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 6.280164233618158,
+     "match_distance": 0.5626712383712356,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 6.661338147750939e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.252841228088743,
+     "match_distance": 1.9118691074737626e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.720290384898937,
+     "match_distance": 8.855138844410249e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.720290384898578,
+     "match_distance": 5.258016244624741e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.720290384898101,
+     "match_distance": 1.312283615106935e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.72029038489804,
+     "match_distance": 4.440892098500626e-15,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "amplification",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.849126836547427,
+     "match_distance": 2.220446049250313e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.849126836547429,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 9.40817445630271,
+     "match_distance": 0.5751377315527306,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 8.881784197001252e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.319294938308193,
+     "match_distance": 2.833262708223927e-06,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.84912683654839,
+     "match_distance": 9.192646643896296e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.849126836548027,
+     "match_distance": 5.586642259913788e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.849126836547235,
+     "match_distance": 7.127631818093505e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.849126836547429,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "amplification",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.913925690694805,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.913925690694805,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 12.424825612114526,
+     "match_distance": 0.7040161476996696,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 8.881784197001252e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.913925689927016,
+     "match_distance": 4.7790731372288064e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.913925690695619,
+     "match_distance": 6.519229600598919e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.913925690694805,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.913925690694853,
+     "match_distance": 7.30526750203353e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.913925690694805,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "amplification",
+   "degree": 21,
+   "root_choices": 1024,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 15.003389842671186,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 15.00338984267119,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 15.003389852308427,
+     "match_distance": 3.6709313366856122e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 15.003389842672263,
+     "match_distance": 7.673861546209082e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 15.00338984267119,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 15.003389842670803,
+     "match_distance": 2.844391389089651e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 15.00338984267119,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "power",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.725282189909709,
+     "match_distance": 5.811982006775906e-10,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.725282189909711,
+     "match_distance": 5.811984227221956e-10,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 5.84762454248788,
+     "match_distance": 0.28131457522395475,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 7.771561172376096e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.274966454166363,
+     "match_distance": 9.876357509597256e-10,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.725282189910587,
+     "match_distance": 5.812159642459847e-10,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.725282189910228,
+     "match_distance": 5.812079706402073e-10,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.7252821899097714,
+     "match_distance": 5.81208858818627e-10,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.725282189909695,
+     "match_distance": 5.811982006775906e-10,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "power",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.865014627370416,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.865014627370416,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 8.967117538500313,
+     "match_distance": 0.24029512187008173,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 4.440892098500626e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.414023087481034,
+     "match_distance": 9.470893846952322e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.865014627371293,
+     "match_distance": 4.2454928461665986e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.865014627370934,
+     "match_distance": 2.5579538487363607e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.865014627369908,
+     "match_distance": 3.9168668308775523e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.865014627370417,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "power",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 12.00649335228712,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 12.00649335228712,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 12.095323813394499,
+     "match_distance": 0.21320710407040755,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 8.326672684688674e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.555468422349417,
+     "match_distance": 1.3974777113290315e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 12.006493352287997,
+     "match_distance": 3.801403636316536e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 12.006493352287638,
+     "match_distance": 2.291500322826323e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 12.006493352286995,
+     "match_distance": 3.197442310920451e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 12.00649335228712,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "power",
+   "degree": 21,
+   "root_choices": 1024,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 15.148078974854453,
+     "match_distance": 1.5543122344752192e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 15.148078974854451,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 15.227703310616441,
+     "match_distance": 0.19360823026041363,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 2.1649348980190553e-15
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 14.69705226428415,
+     "match_distance": 8.801956941084654e-10,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 15.148078974855327,
+     "match_distance": 3.4772185131259903e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 15.148078974854968,
+     "match_distance": 2.0961010704922955e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 15.148078974853712,
+     "match_distance": 1.580957587066223e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 15.148078974854453,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "cos",
+   "degree": 10,
+   "root_choices": 32,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.165695311146084,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.165695311146083,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "does not reproduce p",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.165695311842051,
+     "match_distance": 5.359188648412783e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.165695311146564,
+     "match_distance": 6.481482017761664e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.1656953111460835,
+     "match_distance": 2.220446049250313e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.165695311146099,
+     "match_distance": 4.760636329592671e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.165695311146082,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "cos",
+   "degree": 14,
+   "root_choices": 128,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.59686772530835,
+     "match_distance": 1.5543122344752192e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.59686772530835,
+     "match_distance": 1.1102230246251565e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 8.28325729869523,
+     "match_distance": 0.42382431084472216,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 1.6653345369377348e-15
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.596867723072783,
+     "match_distance": 3.2689086992832017e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.596867725309103,
+     "match_distance": 4.862776847858186e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.59686772530835,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.59686772530864,
+     "match_distance": 9.192646643896296e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.596867725308769,
+     "match_distance": 3.312905505481467e-13,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "cos",
+   "degree": 18,
+   "root_choices": 500,
+   "failed": 12,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.653595188800015,
+     "match_distance": 2.220446049250313e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.653595188800013,
+     "match_distance": 1.3322676295501878e-15,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 11.77529049802484,
+     "match_distance": 0.44682362330291614,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 5.589972928987663e-14
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 10.956052626141721,
+     "match_distance": 3.829091443918742e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.653595188800622,
+     "match_distance": 3.737010700888277e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.653595188800013,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.653595188801145,
+     "match_distance": 8.237854842718662e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.653595188783752,
+     "match_distance": 1.2573497798484823e-11,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "gaussian",
+   "degree": 10,
+   "root_choices": 32,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.865619030753525,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.865619030753525,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 5.865621198714006,
+     "match_distance": 0.2059690836398238,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 6.625166825637356e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.414631653500791,
+     "match_distance": 1.8589171535410287e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.865619030754402,
+     "match_distance": 7.513989430663059e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.8656190307540435,
+     "match_distance": 4.4364512064021255e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.865619030753563,
+     "match_distance": 5.861977570020827e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.865619030744638,
+     "match_distance": 1.2710277275118642e-11,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "gaussian",
+   "degree": 14,
+   "root_choices": 128,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.889925534089446,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.889925534089446,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 8.889927208167247,
+     "match_distance": 0.24826829445314846,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 2.7755575615628914e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.438909598700743,
+     "match_distance": 1.9216193081206256e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.889925534090324,
+     "match_distance": 6.088463067044358e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.889925534089963,
+     "match_distance": 3.623767952376511e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.889925534089233,
+     "match_distance": 8.615330671091215e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.88992553382449,
+     "match_distance": 2.506497231991034e-10,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "gaussian",
+   "degree": 18,
+   "root_choices": 512,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 12.008529095000977,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 12.008529095000977,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 12.008530154695585,
+     "match_distance": 0.22868502490576792,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 8.881784197001252e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.557507137984262,
+     "match_distance": 5.895341548267652e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 12.008529095001853,
+     "match_distance": 4.831690603168681e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 12.008529095001494,
+     "match_distance": 2.8954616482224083e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 12.00852909500066,
+     "match_distance": 5.617728504603292e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 12.008529095000975,
+     "match_distance": 8.881784197001252e-16,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "window",
+   "degree": 10,
+   "root_choices": 32,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.820565412369431,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.820565412369432,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 5.8205680728678715,
+     "match_distance": 0.226879971173229,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 6.106226635438361e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.3695723127938795,
+     "match_distance": 5.459960483733539e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.82056541237031,
+     "match_distance": 7.251976796851523e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.82056541236995,
+     "match_distance": 4.289901767151605e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.820565412369602,
+     "match_distance": 6.261657858885883e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.820565412266045,
+     "match_distance": 1.333626542532329e-10,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "window",
+   "degree": 14,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.91732685002416,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.91732685002416,
+     "match_distance": 6.661338147750939e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 8.917301157623776,
+     "match_distance": 0.2467281202967757,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 2.220446049250313e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.46594040040259,
+     "match_distance": 1.8115437150356684e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.917326850025038,
+     "match_distance": 6.958877918350481e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.917326850024677,
+     "match_distance": 4.1389114358025836e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.917326850024619,
+     "match_distance": 1.652011860642233e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.91732685002174,
+     "match_distance": 2.8061997170425457e-12,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "window",
+   "degree": 18,
+   "root_choices": 1971,
+   "failed": 77,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 12.014570995066915,
+     "match_distance": 2.220446049250313e-15,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 12.014570995066915,
+     "match_distance": 4.440892098500626e-16,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 12.013869056158569,
+     "match_distance": 0.26791583332414093,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 5.551115123125783e-16
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.54638984938643,
+     "match_distance": 1.7187964473919237e-07,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 12.014570995067807,
+     "match_distance": 7.114309141798003e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 12.01457099506744,
+     "match_distance": 4.3787196091216174e-13,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 12.014570995067228,
+     "match_distance": 4.440892098500626e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 12.014570995066912,
+     "match_distance": 3.1086244689504383e-15,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "abs",
+   "degree": 10,
+   "root_choices": 32,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.788370884498172,
+     "match_distance": 3.43924888568381e-12,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.788370884498171,
+     "match_distance": 3.43924888568381e-12,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 5.7930574952153435,
+     "match_distance": 0.24029505869067558,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 3.2751579226442118e-15
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.378896343590962,
+     "match_distance": 2.150105204989927e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.788370884498917,
+     "match_distance": 3.3995029014022293e-12,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.788370884498633,
+     "match_distance": 3.410383087043556e-12,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.7883708844984385,
+     "match_distance": 3.539835091714849e-12,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.788370884498171,
+     "match_distance": 3.43924888568381e-12,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "abs",
+   "degree": 14,
+   "root_choices": 128,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.89987348177996,
+     "match_distance": 4.4035219914917434e-11,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.89987348177996,
+     "match_distance": 4.4035219914917434e-11,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 8.902407669296327,
+     "match_distance": 0.24113619098235484,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 2.4369395390522186e-14
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.468353154501784,
+     "match_distance": 1.115222780789793e-08,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.899873481780762,
+     "match_distance": 4.401079500837568e-11,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.899873481780443,
+     "match_distance": 4.4016346123498806e-11,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.899873481780213,
+     "match_distance": 4.405698028620009e-11,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.89987348177996,
+     "match_distance": 4.4035219914917434e-11,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "abs",
+   "degree": 18,
+   "root_choices": 512,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 12.028290859930207,
+     "match_distance": 1.9744028634249844e-10,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 12.028290859930209,
+     "match_distance": 1.9744028634249844e-10,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 12.029874202027896,
+     "match_distance": 0.2415881320618345,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 1.695310558602614e-13
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.588015553770155,
+     "match_distance": 7.892295705858032e-10,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 12.028290859931037,
+     "match_distance": 1.9745693968786782e-10,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 12.0282908599307,
+     "match_distance": 1.9745471924181857e-10,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 12.028290859930395,
+     "match_distance": 1.974638230706205e-10,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 12.028290859930209,
+     "match_distance": 1.9744050838710336e-10,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "random white",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.622696121173558,
+     "match_distance": 1.9095836023552692e-14,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.62269612117356,
+     "match_distance": 1.84297022087776e-14,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 5.954699090634792,
+     "match_distance": 0.31334154151723337,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 1.5210055437364645e-14
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.622696121129552,
+     "match_distance": 1.678446270858558e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.622696121174244,
+     "match_distance": 4.0545344859310717e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.62269612117356,
+     "match_distance": 1.865174681370263e-14,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.622696121173583,
+     "match_distance": 7.704947790898586e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.62269612117356,
+     "match_distance": 1.865174681370263e-14,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "random decay",
+   "degree": 9,
+   "root_choices": 16,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 5.566357322684054,
+     "match_distance": 1.9539925233402755e-14,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 5.566357322684056,
+     "match_distance": 1.9984014443252818e-14,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 5.566357322755292,
+     "match_distance": 2.9634739107109453e-11,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 5.566357322684585,
+     "match_distance": 2.4158453015843406e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 5.566357322684056,
+     "match_distance": 2.020605904817785e-14,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 5.566357322684123,
+     "match_distance": 8.415490526658687e-14,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 5.566357322684118,
+     "match_distance": 5.46229728115577e-14,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "random white",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.626888636640873,
+     "match_distance": 2.220446049250313e-14,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.626888636640873,
+     "match_distance": 2.2426505097428162e-14,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.264175349829294,
+     "match_distance": 2.4174928725528844e-10,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.626888636640933,
+     "match_distance": 1.6431300764452317e-13,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.626888636640874,
+     "match_distance": 2.220446049250313e-14,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.62688863664072,
+     "match_distance": 2.580158309228864e-13,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.626888636640874,
+     "match_distance": 2.220446049250313e-14,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "random decay",
+   "degree": 13,
+   "root_choices": 64,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 8.564172277954363,
+     "match_distance": 3.285390848262182e-09,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 8.564172277954366,
+     "match_distance": 3.2853917364406016e-09,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "does not reproduce p",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 8.564172278699726,
+     "match_distance": 2.9448408156440564e-09,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 8.564172277955038,
+     "match_distance": 3.28544036420908e-09,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 8.564172277954366,
+     "match_distance": 3.2853917364406016e-09,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 8.564172277953482,
+     "match_distance": 3.285043348455474e-09,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 8.564172277950279,
+     "match_distance": 3.2846931841135074e-09,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "random white",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.68247789762002,
+     "match_distance": 1.375483282828327e-09,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.682477897620029,
+     "match_distance": 1.3754841710067467e-09,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "ok",
+     "summed_phase": 11.677692933365316,
+     "match_distance": 0.2637842605953167,
+     "canonical": true,
+     "one_sided_exceeds_one": false,
+     "one_sided_distance": 9.597878047884478e-13
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 10.89381629997633,
+     "match_distance": 4.980916568086968e-09,
+     "canonical": false
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.68247789762108,
+     "match_distance": 1.3756322747582317e-09,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.682477897620029,
+     "match_distance": 1.3754839489621418e-09,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.682477897620057,
+     "match_distance": 1.375483282828327e-09,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.682477897620027,
+     "match_distance": 1.3754837269175368e-09,
+     "canonical": true
+    }
+   }
+  },
+  {
+   "target": "random decay",
+   "degree": 17,
+   "root_choices": 256,
+   "failed": 0,
+   "solvers": {
+    "pyqsp laurent": {
+     "status": "ok",
+     "summed_phase": 11.717349173525074,
+     "match_distance": 7.314371330835456e-12,
+     "canonical": true
+    },
+    "pyqsp sym_qsp": {
+     "status": "ok",
+     "summed_phase": 11.717349173525077,
+     "match_distance": 7.314815420045306e-12,
+     "canonical": true
+    },
+    "PennyLane root-finding": {
+     "status": "failed",
+     "detail": "ValueError('setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.')",
+     "one_sided_exceeds_one": true
+    },
+    "PennyLane iterative": {
+     "status": "ok",
+     "summed_phase": 11.717349172870087,
+     "match_distance": 4.0953196389637014e-10,
+     "canonical": true
+    },
+    "QSPPACK FPI": {
+     "status": "ok",
+     "summed_phase": 11.717349173525678,
+     "match_distance": 7.355671627351512e-12,
+     "canonical": true
+    },
+    "QSPPACK Newton": {
+     "status": "ok",
+     "summed_phase": 11.71734917352508,
+     "match_distance": 7.314815420045306e-12,
+     "canonical": true
+    },
+    "QSPPACK LBFGS": {
+     "status": "ok",
+     "summed_phase": 11.71734917352545,
+     "match_distance": 7.33613170211811e-12,
+     "canonical": true
+    },
+    "QSPPACK INFFT": {
+     "status": "ok",
+     "summed_phase": 11.717349173525397,
+     "match_distance": 7.37410132956029e-12,
+     "canonical": true
+    }
+   }
+  }
+ ]
+}
