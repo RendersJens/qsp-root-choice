@@ -41,6 +41,9 @@ def table1(rows: list[dict]) -> None:
         entries = [r["solvers"][solver] for r in rows]
         ran = sum(e["status"] == "ok" for e in entries)
         print(f"{solver:24s} ran {ran:2d}/{len(rows)}, canonical {sum(bool(e.get('canonical')) for e in entries):2d}")
+    flips = sorted({e["root_flips"] for r in rows for e in r["solvers"].values()
+                    if e["status"] == "ok" and not e.get("canonical") and e.get("root_flips")})
+    print(f"non-canonical outputs differ from the canonical root choice in {flips} root groups")
     pennylane = [r["solvers"]["PennyLane root-finding"] for r in rows]
     print(f"PennyLane one-sided extension exceeds 1 on the unit circle: "
           f"{sum(e['one_sided_exceeds_one'] for e in pennylane)} of {len(rows)} targets")

@@ -40,7 +40,7 @@ from rootchoice.search import canonical, catalogue
 from rootchoice.solvers import (QSPPACK_METHODS, locate, one_sided_exceeds_one, pennylane_phases,
                                 pennylane_one_sided_phases, physical_from_wx, pyqsp_phases,
                                 qsppack_phases)
-from rootchoice.spectral import Target, representative
+from rootchoice.spectral import Target, mirror, representative
 from rootchoice.targets import random_target, target
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +59,15 @@ def targets() -> list[tuple[str, int, np.ndarray]]:
     return cases
 
 
-def classify(outputs, coefficients, members, canonical_index) -> dict:
+def root_flips(t: Target, choice: tuple[int, ...]) -> int:
+    """Number of root groups in which a root choice differs from the canonical one
+    (or from its mirror, whichever is closer: both give the same phase factors)."""
+    reference = canonical(t)
+    return min(sum(a != b for a, b in zip(choice, reference)),
+               sum(a != b for a, b in zip(choice, mirror(reference, t.multiplicities))))
+
+
+def classify(outputs, coefficients, t, members, canonical_index) -> dict:
     """Validate a solver's output and locate it in the catalogue."""
     if isinstance(outputs, str):
         return {"status": "failed", "detail": outputs[:300]}
@@ -67,8 +75,10 @@ def classify(outputs, coefficients, members, canonical_index) -> dict:
     if phases is None:
         return {"status": "does not reproduce p"}
     j, distance = locate(phases, members)
+    matched = distance < MATCH
     return {"status": "ok", "summed_phase": float(np.sum(np.abs(phases[::2]))),
-            "match_distance": distance, "canonical": bool(distance < MATCH and j == canonical_index)}
+            "match_distance": distance, "canonical": bool(matched and j == canonical_index),
+            "root_flips": root_flips(t, members[j].choice) if matched else None}
 
 
 def main() -> None:
@@ -98,7 +108,7 @@ def main() -> None:
                 raw = qsppack[(name, degree, method)]
                 outputs[f"QSPPACK {method}"] = raw if isinstance(raw, str) else [raw]
         for solver, output in outputs.items():
-            row["solvers"][solver] = classify(output, coefficients, members, canonical_index)
+            row["solvers"][solver] = classify(output, coefficients, t, members, canonical_index)
         # PennyLane's root finding: its own root choice for the one-sided extension.
         entry = row["solvers"]["PennyLane root-finding"]
         entry["one_sided_exceeds_one"] = one_sided_exceeds_one(coefficients)
