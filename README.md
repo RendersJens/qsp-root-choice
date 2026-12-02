@@ -1,11 +1,11 @@
-# The standard phase factors are the most expensive choice for quantum signal processing from state copies
+# Nonlinear amplitude transformations on unknown quantum states
 
 Code and data for the paper by Jens Renders, Cédric Damour, Frédéric Cadet and Jingbo Wang.
 
 QSVT on the XOR projected unitary encoding of diag(ψ) transforms the amplitudes of a
-state that is only available as copies. Each phase gadget on |ψ⟩⟨ψ| is implemented by
+state that is only available as copies. Each phase operator on |ψ⟩⟨ψ| is implemented by
 density matrix exponentiation, so the number of copies grows with the summed phase
-C = Σ_{j even} |φ_j| of the phase factors. A target polynomial has exponentially many
+C = Σ_{k even} |φ_k| of the phase factors. A target polynomial has exponentially many
 phase sequences, one per *root choice* of its complementary polynomial. This repository
 computes all of them, shows that the canonical root choice returned by pyqsp, PennyLane
 and QSPPACK is the most expensive one, and simulates the copies needed by the complete
@@ -75,8 +75,8 @@ print("phase-optimal", exhaustive_search(t).summed_phase)
   copies are taken inside the unit circle. `(0, …, 0)` is the canonical root choice.
   At odd degree a root choice and its mirror give the same phase factors.
 * `PhaseFactors.phases` are φ_0, …, φ_d of eq. (4), reduced to [−π/2, π/2), with φ_0
-  moved into φ_d. Layer stripping works with W_x phases θ_j = φ_j + π/2
-  (θ_j = φ_j + π/4 at both ends).
+  moved into φ_d. Layer stripping works with W_x phases θ_k = φ_k + π/2
+  (θ_k = φ_k + π/4 at both ends).
 * Every phase sequence is validated to 10⁻⁷: P♯P + Q♯Q = 1, the full Laurent element
   rebuilt from the phases, and Re R = p. The palindrome is checked to 10⁻⁵. Table 2
   enumerates in double precision and counts failures; Figure 2 retries a failed root

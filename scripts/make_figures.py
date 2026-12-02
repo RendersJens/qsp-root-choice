@@ -68,7 +68,7 @@ def figure1(rows: list[dict]) -> None:
     handles, labels = ax.get_legend_handles_labels()
     ax.legend(handles[::-1], labels[::-1], loc="center left", bbox_to_anchor=(1.01, 0.5),
               frameon=False, handlelength=1.8)
-    ax.set_xlabel("summed phase $C=\\sum|\\phi_j|$ (rad)")
+    ax.set_xlabel("summed phase $C=\\sum|\\phi_k|$ (rad)")
     ax.set_ylabel("root choices")
     ax.set_xlim(0, top)
     ax.grid(axis="y", color=GRID, linewidth=0.6)
