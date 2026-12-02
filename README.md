@@ -1,4 +1,4 @@
-# Nonlinear amplitude transformations on unknown quantum states
+# Nonlinear amplitude transformations on unknown quantum states: the standard phase factors are the most expensive
 
 Code and data for the paper by Jens Renders, Cédric Damour, Frédéric Cadet and Jingbo Wang.
 
