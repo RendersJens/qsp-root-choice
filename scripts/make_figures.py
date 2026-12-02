@@ -33,7 +33,7 @@ SERIES = {"canonical": ("#257de0", "o", "canonical (pyqsp, PennyLane)", "-"),
           "alternation": ("#f47230", "s", "alternation by |r|", "-"),
           "random8": ("#00b894", "v", "best of 8 random", "-"),
           "phase_optimal": (INK, "^", "phase-optimal root choice", "--")}
-FAMILY_LABEL = {"threshold": "threshold erf(kx)", "amplification": "linear amplification",
+FAMILY_LABEL = {"threshold": "threshold erf(βx)", "amplification": "linear amplification",
                 "sin": "sin(τx)", "inverse": "1/(κx)", "arcsin": "arcsin x", "power": "$x^d$"}
 FAMILY_TEX = {"threshold": "threshold", "amplification": "amplification", "sin": "$\\sin(\\tau x)$",
               "inverse": "$1/(\\kappa x)$", "arcsin": "$\\arcsin x$", "power": "$x^d$"}

@@ -3,7 +3,7 @@
 A target is a real polynomial p of definite parity, given by its Chebyshev
 coefficients c_0, ..., c_d and scaled so that max |p| = 0.9 on [-1, 1].
 
-* A family with a sharpness parameter (threshold steepness k, amplification
+* A family with a sharpness parameter (threshold steepness beta, amplification
   factor a, time tau, condition number kappa, ...) uses the largest parameter
   for which the degree-d Chebyshev interpolant of the function is accurate to
   1e-6.
@@ -55,7 +55,7 @@ def _inverse(kappa):
 
 FAMILIES = {
     # odd targets (Tables 1 and 2, Figures 1 and 2)
-    "threshold": Family(1, "threshold erf(kx)", factory=lambda k: (lambda x: erf(k * x))),
+    "threshold": Family(1, "threshold erf(beta x)", factory=lambda beta: (lambda x: erf(beta * x))),
     "amplification": Family(1, "linear amplification", factory=_amplification),
     "sin": Family(1, "sin(tau x)", factory=lambda tau: (lambda x: np.sin(tau * x))),
     "inverse": Family(1, "1/(kappa x)", factory=_inverse),
