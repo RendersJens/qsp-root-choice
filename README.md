@@ -51,7 +51,7 @@ The package `rootchoice` (in `src/`) follows the paper:
 | `phases` | phase factors of a root choice by layer stripping, and their validation |
 | `search` | canonical, alternation, best of k random, the exact expectation of the best of k, and exhaustive and greedy search for the phase-optimal root choice |
 | `theory` | the quantities in the proof of Theorem 1: t, the Mahler measure M, and the proxy S |
-| `simulation` | density-matrix simulation of the complete protocol: real-part extraction, controlled DME with a finite number of copies, copies needed for a given trace distance |
+| `simulation` | density-matrix simulation of the complete protocol: real-part extraction, controlled DME with a finite number of copies, copies needed for a given trace distance of the post-selected output |
 | `solvers` | pyqsp, PennyLane and QSPPACK outputs, converted and located among the root choices |
 | `circuit` | the circuit of eq. (4) in Qiskit, for the check in Appendix A |
 
@@ -81,6 +81,14 @@ print("phase-optimal", exhaustive_search(t).summed_phase)
   rebuilt from the phases, and Re R = p. The palindrome is checked to 10⁻⁵. Table 2
   enumerates in double precision and counts failures; Figure 2 retries a failed root
   choice in extended precision (8 digits per degree, with mpmath).
+* Figure 2 counts the copies at which the post-selected output (the data register after
+  post-selection of the control and the PUE) is within trace distance 10⁻³ of the exact
+  output. The first arXiv version counted them for the joint state of all registers before
+  post-selection, which understates the copies when the success probability q is small,
+  since post-selection can magnify an error by a factor of order 1/q.
+  `results/figure2_copies.json` keeps both (`copies` and `copies_joint`), and
+  `python scripts/run_figure2.py --reuse-phases` recomputes the copies for the stored phase
+  sequences without searching them again.
 
 ## Software used for the paper
 

@@ -6,7 +6,7 @@ from numpy.polynomial import chebyshev
 
 from rootchoice.phases import offsets, qsp_matrix_element
 from rootchoice.search import alternation, evaluate
-from rootchoice.simulation import (circuit_phase, controlled_dme_phase, postselect,
+from rootchoice.simulation import (circuit_phase, controlled_dme_phase, copies_needed, postselect,
                                    proportional_copies, simulate, trace_distance)
 from rootchoice.spectral import Target
 from rootchoice.targets import target
@@ -77,6 +77,25 @@ def test_error_falls_with_more_copies():
     errors = [trace_distance(simulate(psi, phases, data, proportional_copies(phases, total)), exact)
               for total in (64, 256, 1024)]
     assert errors[0] > errors[1] > errors[2]
+
+
+def test_copies_needed_meets_the_output_criterion():
+    """At the returned total the post-selected output is within epsilon of the exact output."""
+    t = Target.from_chebyshev(target("inverse", 9))
+    phases = evaluate(t, alternation(t)).phases
+    rng = np.random.default_rng(5)
+    psi = rng.normal(size=8)
+    psi /= np.linalg.norm(psi)
+    data = np.ones(8) / np.sqrt(8)
+    found = copies_needed(psi, phases, data, 1e-3)
+    gamma = circuit_phase(psi, phases)
+    exact_output = postselect(simulate(psi, phases, data, None), gamma, 8)[0]
+
+    def output_error(total):
+        rho = simulate(psi, phases, data, proportional_copies(phases, int(round(total))))
+        return trace_distance(postselect(rho, gamma, 8)[0], exact_output)
+
+    assert output_error(1.05 * found["output"]) < 1e-3 < output_error(0.95 * found["output"])
 
 
 def test_qiskit_circuit_implements_the_phase_factors():

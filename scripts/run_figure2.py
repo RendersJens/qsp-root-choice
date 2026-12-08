@@ -13,12 +13,22 @@ Phase factors are computed in the thorough mode (``rootchoice.phases``). Each
 phase sequence runs through ``rootchoice.simulation`` (real-part extraction
 with a control qubit, DME by controlled partial swaps, copies proportional to
 |phi_j|) for five random real 3-qubit states, and the script records the total
-copies at which the joint final state reaches trace distance 1e-3 from the
-exact circuit.
+copies at which the post-selected output reaches trace distance 1e-3 from the
+exact output (``copies``, plotted in Figure 2). It also records the copies at
+which the joint final state of all registers before post-selection does
+(``copies_joint``), the criterion of the first arXiv version of the paper.
 
-    python scripts/run_figure2.py [--workers 6]
+An output is not resolvable in double precision when the success probability
+is tiny (x^d at high degree on some states): if the exact simulated output
+differs by more than 1e-5 in trace distance from the normalized output of the
+polynomial that the phase factors implement (Re R, which matches the target to
+the validation tolerance), its copies are recorded as None.
 
-writes results/figure2_copies.json (about an hour on 6 cores).
+    python scripts/run_figure2.py [--workers 6] [--reuse-phases]
+
+writes results/figure2_copies.json (about an hour on 6 cores). With
+--reuse-phases, the phase sequences are read from the existing results file
+instead of being searched again, and only the copies are recomputed.
 """
 from __future__ import annotations
 
@@ -39,7 +49,7 @@ from time import perf_counter
 import numpy as np
 from numpy.polynomial import chebyshev
 
-from rootchoice.phases import summed_phase
+from rootchoice.phases import offsets, qsp_matrix_element, summed_phase
 from rootchoice.search import (alternation, best_of_random, canonical, evaluate,
                                exhaustive_search, greedy_search)
 from rootchoice.simulation import circuit_phase, copies_needed, postselect, simulate, trace_distance
@@ -54,6 +64,8 @@ EXHAUSTIVE_MAX_DEGREE = 25
 RANDOM_K = 8
 STATES = 5
 QUBITS = 3
+EPSILON = 1e-3
+RESOLUTION = 1e-5     # largest error of the exact simulated output that still counts as resolved
 
 
 def phase_sequences(family: str, degree: int) -> tuple[dict, dict]:
@@ -80,13 +92,14 @@ def endpoint_free(phases: np.ndarray) -> np.ndarray:
 
 
 def copies_entry(phases: np.ndarray, degree: int, coefficients: np.ndarray) -> dict:
-    """Copies, output error and success probability for each of the random states."""
+    """Copies under both criteria and the success probability for each of the random states."""
     rng = np.random.default_rng([degree, 11])
     n = 2 ** QUBITS
     states = [s / np.linalg.norm(s) for s in rng.normal(size=(STATES, n))]
     data = np.ones(n) / np.sqrt(n)   # the output is then proportional to sum_j p(psi_j) |j>
     entry = {"summed_phase": summed_phase(phases), "phases": phases.tolist(), "copies": [],
-             "output_error": [], "success_probability": [], "protocol_error": 0.0}
+             "copies_joint": [], "success_probability": [], "exact_output_error": [], "output_slope": [],
+             "protocol_error": 0.0}
     for psi in states:
         exact = simulate(psi, phases, data, None)
         gamma = circuit_phase(psi, phases)
@@ -95,23 +108,34 @@ def copies_entry(phases: np.ndarray, degree: int, coefficients: np.ndarray) -> d
         p = chebyshev.chebval(psi, coefficients) * data
         entry["protocol_error"] = max(entry["protocol_error"],
                                       float(np.max(np.abs(probability * exact_output - np.outer(p, p)))))
-        copies, rho = copies_needed(psi, phases, data)
-        entry["copies"].append(copies)
-        if rho is not None:
-            entry["output_error"].append(trace_distance(postselect(rho, gamma, n)[0], exact_output))
+        implemented = np.real(qsp_matrix_element(psi, phases + offsets(len(phases) - 1))) * data
+        resolution = trace_distance(exact_output, np.outer(implemented, implemented)
+                                    / np.dot(implemented, implemented))
+        entry["exact_output_error"].append(resolution)
         entry["success_probability"].append(probability)
-    valid = [c for c in entry["copies"] if c is not None]
-    entry["median_copies"] = float(np.median(valid)) if len(valid) == STATES else None
+        found = copies_needed(psi, phases, data, EPSILON)
+        entry["copies"].append(found["output"] if resolution <= RESOLUTION else None)
+        entry["output_slope"].append(found["output_slope"])
+        entry["copies_joint"].append(found["joint"])
+    for key, median in (("copies", "median_copies"), ("copies_joint", "median_copies_joint")):
+        valid = [c for c in entry[key] if c is not None]
+        entry[median] = float(np.median(valid)) if len(valid) == STATES else None
     return entry
 
 
-def run(family: str, degree: int) -> dict:
+def run(family: str, degree: int, stored: dict | None = None) -> dict:
     started = perf_counter()
     row = {"family": family, "degree": degree, "sets": {}}
-    try:
-        sequences, notes = phase_sequences(family, degree)
-    except (ValueError, ArithmeticError) as error:
-        return {**row, "error": repr(error)}
+    if stored is None:
+        try:
+            sequences, notes = phase_sequences(family, degree)
+        except (ValueError, ArithmeticError) as error:
+            return {**row, "error": repr(error)}
+    else:
+        if "error" in stored:
+            return {**row, "error": stored["error"]}
+        sequences = {name: np.array(entry["phases"], float) for name, entry in stored["sets"].items()}
+        notes = {key: stored[key] for key in ("random8_costs", "phase_optimal_search") if key in stored}
     row.update(notes)
     coefficients = target(family, degree)
     for name, phases in sequences.items():
@@ -124,11 +148,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--max-degree", type=int, default=max(DEGREES))
+    parser.add_argument("--reuse-phases", action="store_true",
+                        help="read the phase sequences from the existing results file")
     args = parser.parse_args()
     jobs = [(family, degree) for degree in DEGREES for family in FAMILIES if degree <= args.max_degree]
+    stored = {}
+    if args.reuse_phases:
+        stored = {(r["family"], r["degree"]): r for r in json.loads(OUTPUT.read_text())["targets"]}
     rows = []
     with ProcessPoolExecutor(args.workers) as pool:
-        futures = [pool.submit(run, *job) for job in sorted(jobs, key=lambda job: -job[1])]
+        futures = [pool.submit(run, *job, stored.get(job) if args.reuse_phases else None)
+                   for job in sorted(jobs, key=lambda job: -job[1])]
         for future in as_completed(futures):
             row = future.result()
             rows.append(row)
@@ -140,7 +170,8 @@ def main() -> None:
     order = {job: k for k, job in enumerate(jobs)}
     rows.sort(key=lambda row: order[(row["family"], row["degree"])])
     OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_text(json.dumps({"epsilon": 1e-3, "states": STATES, "qubits": QUBITS,
+    OUTPUT.write_text(json.dumps({"epsilon": EPSILON, "criterion": "post-selected output",
+                                  "resolution": RESOLUTION, "states": STATES, "qubits": QUBITS,
                                   "random_k": RANDOM_K, "targets": rows}) + "\n")
     print(f"wrote {OUTPUT}")
 

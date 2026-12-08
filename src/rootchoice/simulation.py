@@ -13,6 +13,8 @@ Registers: control c (2) x PUE (N) x data (N), with N = 8 (3 qubits).
   copies of |psi>, theta_c = -+2 phi / n, each copy discarded afterwards.
   ``controlled_dme_phase`` applies the exact closed form of n such steps.
 * Copies are split over the gadgets in proportion to |phi_j| (Section 2).
+* ``copies_needed`` measures the error of the post-selected output on the data
+  register, the state that the protocol delivers.
 """
 from __future__ import annotations
 
@@ -22,8 +24,8 @@ import numpy as np
 
 from .phases import offsets, qsp_matrix_element
 
-EPSILON = 1e-3          # target trace distance
-MAX_COPIES = 1 << 28
+EPSILON = 1e-3          # target trace distance of the post-selected output
+MAX_COPIES = 1 << 50
 
 
 def _blocks(block: np.ndarray, state: np.ndarray, data: int):
@@ -184,26 +186,54 @@ def trace_distance(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def copies_needed(psi: np.ndarray, phases: np.ndarray, data_state: np.ndarray,
-                  epsilon: float = EPSILON) -> tuple[float | None, np.ndarray | None]:
-    """Total copies at which the joint final state is within trace distance
-    ``epsilon`` of the exact circuit's, and the state there.
+                  epsilon: float = EPSILON) -> dict:
+    """Total copies at which the protocol reaches trace distance ``epsilon``.
 
-    The total is doubled until the error drops below ``epsilon`` and then
-    interpolated log-log between the last two totals. (None, None) if more
-    than MAX_COPIES would be needed.
+    Two criteria, both against the exact circuit:
+
+    * ``"output"``: the post-selected output, the data register after
+      post-selection of the control on |+> and the PUE on |0> (``postselect``).
+      This is the state the protocol delivers, and the criterion of Figure 2.
+    * ``"joint"``: the final state of all registers before post-selection, the
+      criterion of the first arXiv version of the paper. Post-selection with
+      success probability q can magnify this error by a factor of order 1/q
+      (at most 1.5/q) in the output, so it understates the copies when q is small. When q
+      is large it can also overstate them, as it counts errors in the branches
+      that post-selection discards.
+
+    For each criterion the total is doubled until the error drops below
+    ``epsilon`` and then interpolated log-log between the last two totals, or
+    None if more than MAX_COPIES would be needed. Also returns the
+    post-selected output at the first total that meets the output criterion,
+    the log-log slope of the output error at the crossing (about -1 when the
+    error is resolved, flatter when round-off dominates), and the success
+    probability of the exact circuit.
     """
+    n = len(psi)
     exact = simulate(psi, phases, data_state, None)
+    gamma = circuit_phase(psi, phases)
+    exact_output, success = postselect(exact, gamma, n)
+    result = {"output": None, "joint": None, "output_state": None, "output_slope": None,
+              "success_probability": success}
+    previous: dict[str, tuple[int, float]] = {}
     total = max(8, int(np.sum(np.abs(phases[::2]) > 1e-15)))
-    previous = None
-    while total <= MAX_COPIES:
+    while total <= MAX_COPIES and (result["output"] is None or result["joint"] is None):
         rho = simulate(psi, phases, data_state, proportional_copies(phases, total))
-        error = trace_distance(rho, exact)
-        if error <= epsilon:
-            if previous is None:
-                return float(total), rho
-            (n0, e0), (n1, e1) = previous, (total, error)
+        output = postselect(rho, gamma, n)[0]
+        errors = {"output": trace_distance(output, exact_output), "joint": trace_distance(rho, exact)}
+        for key, error in errors.items():
+            if result[key] is not None or error > epsilon:
+                continue
+            if key == "output":
+                result["output_state"] = output
+            if key not in previous:
+                result[key] = float(total)
+                continue
+            (n0, e0), (n1, e1) = previous[key], (total, error)
             slope = math.log(e1 / e0) / math.log(n1 / n0)
-            return float(n0 * math.exp(math.log(epsilon / e0) / slope)), rho
-        previous = (total, error)
+            result[key] = float(n0 * math.exp(math.log(epsilon / e0) / slope))
+            if key == "output":
+                result["output_slope"] = slope
+        previous = {key: (total, error) for key, error in errors.items()}
         total *= 2
-    return None, None
+    return result

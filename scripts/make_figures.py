@@ -6,7 +6,7 @@ reads results/table2_catalogues.json and results/figure2_copies.json and writes
 
 * figures/catalogue.pdf (Figure 1): summed phase of every root choice of the
   degree-21 1/(kappa x) target;
-* figures/channel_copies.pdf (Figure 2): copies for trace distance 1e-3
+* figures/channel_copies.pdf (Figure 2): copies for output trace distance 1e-3
   against degree, one panel per family;
 * tables/table2_rows.tex (Table 2): one row per family and a row of medians.
 """
@@ -120,7 +120,12 @@ def table2(rows: list[dict]) -> None:
 
 def figure2(rows: list[dict]) -> None:
     families = [f for f in FAMILY_LABEL if any(r["family"] == f and r["sets"] for r in rows)]
-    fig, axes = plt.subplots(2, 3, figsize=(6.5, 3.9), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 3, figsize=(6.5, 3.9), sharex=True)
+    # x^d needs orders of magnitude more copies (tiny success probability), so it gets its own
+    # vertical scale, with tick labels on the right. The other panels share one scale.
+    shared = [ax for ax, family in zip(axes.flat, families) if family != "power"]
+    for ax in shared[1:]:
+        ax.sharey(shared[0])
     for ax, family in zip(axes.flat, families):
         selected = sorted((r for r in rows if r["family"] == family), key=lambda r: r["degree"])
         for key, (color, marker, label, style) in SERIES.items():
@@ -143,6 +148,14 @@ def figure2(rows: list[dict]) -> None:
         ax.set_xlabel("degree $d$")
     for ax in axes[:, 0]:
         ax.set_ylabel("copies, trace dist. $10^{-3}$")
+    for ax in shared:
+        if ax not in axes[:, 0]:
+            ax.tick_params(labelleft=False)
+    for ax, family in zip(axes.flat, families):
+        if family == "power":
+            ax.tick_params(left=False, labelleft=False, right=True, labelright=True)
+            ax.spines["right"].set_visible(True)
+            ax.set_title(FAMILY_LABEL[family] + " (own scale)", loc="left", color=INK)
     handles, labels = axes.flat[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.94))

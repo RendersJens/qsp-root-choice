@@ -83,34 +83,58 @@ def figure2(rows: list[dict]) -> None:
     section("Figure 2 and results: copies of the complete protocol")
     errors = [f"{r['family']} d={r['degree']} ({r['error']})" for r in rows if "error" in r]
     cases = [r for r in rows if "error" not in r]
-    print(f"targets: {len(rows)}, plotted cases: {len(cases)}; preparation failed: {', '.join(errors) or 'none'}")
+    print(f"targets: {len(rows)}, cases with phase sequences: {len(cases)}; "
+          f"preparation failed: {', '.join(errors) or 'none'}")
+    unresolved = sorted({f"{r['family']} d={r['degree']}" for r in cases for e in r["sets"].values()
+                         if any(c is None for c in e["copies"])})
+    print(f"cases with a state whose output is not resolvable: {', '.join(unresolved) or 'none'}")
     missing = [f"{name} for {r['family']} d={r['degree']}" for r in cases for name in TESTED
                if not (r["sets"].get(name) or {}).get("median_copies")]
     print(f"missing points: {', '.join(missing) or 'none'}")
+    complete = [r for r in cases if all((r["sets"].get(name) or {}).get("median_copies") for name in TESTED)]
+    probabilities = [q for r in cases for q in r["sets"]["canonical"]["success_probability"]]
+    print(f"success probabilities: {min(probabilities):.1e} to {max(probabilities):.2f}")
+    spread = max(max(abs(a - b) for a, b in zip(e["success_probability"],
+                                                 r["sets"]["canonical"]["success_probability"]))
+                 for r in cases for e in r["sets"].values())
+    print(f"largest difference in success probability between root choices: {spread:.1e}")
+    slopes = [s for r in cases for e in r["sets"].values() for s, c in zip(e["output_slope"], e["copies"])
+              if c is not None and s is not None]
+    print(f"log-log slope of the output error at the crossing: {min(slopes):.2f} to {max(slopes):.2f}")
 
-    def copies(r, name):
-        return (r["sets"].get(name) or {}).get("median_copies")
+    for criterion, key in (("post-selected output (Figure 2)", "median_copies"),
+                           ("joint state before post-selection (first arXiv version)", "median_copies_joint")):
+        print(f"\ncriterion: {criterion}")
 
-    low = [r for r in cases if r["degree"] <= 25]
-    saving = {name: [copies(r, "canonical") / copies(r, name) for r in low if copies(r, name)]
-              for name in ("phase_optimal", "alternation", "random8")}
-    print(f"degrees 9-25, copies canonical / phase-optimal: median {np.median(saving['phase_optimal']):.1f}x, "
-          f"max {max(saving['phase_optimal']):.0f}x ({len(saving['phase_optimal'])} targets)")
-    print(f"degrees 9-25, copies canonical / alternation:   median {np.median(saving['alternation']):.1f}x")
-    print(f"degrees 9-25, copies canonical / best of 8:     median {np.median(saving['random8']):.1f}x")
-    ratio = [(copies(r, "canonical") / copies(r, "phase_optimal"))
-             / (r["sets"]["canonical"]["summed_phase"] / r["sets"]["phase_optimal"]["summed_phase"]) ** 2
-             for r in low if copies(r, "phase_optimal")]
-    print(f"degrees 9-25, simulated saving / saving predicted by eq. (6): median {np.median(ratio):.1f}")
-    fewest = canonical_most = 0
-    for r in cases:
-        tested = {name: copies(r, name) for name in TESTED if copies(r, name)}
-        fewest += tested["phase_optimal"] <= min(tested.values())
-        canonical_most += tested["canonical"] >= max(tested.values())
-    print(f"phase-optimal needs the fewest copies of the tested root choices: {fewest} of {len(cases)}")
-    print(f"canonical needs the most copies of the tested root choices: {canonical_most} of {len(cases)}")
+        def copies(r, name):
+            return (r["sets"].get(name) or {}).get(key)
+
+        low = [r for r in cases if r["degree"] <= 25]
+        saving = {name: [copies(r, "canonical") / copies(r, name) for r in low
+                         if copies(r, name) and copies(r, "canonical")]
+                  for name in ("phase_optimal", "alternation", "random8")}
+        print(f"degrees 9-25, copies canonical / phase-optimal: median {np.median(saving['phase_optimal']):.1f}x, "
+              f"max {max(saving['phase_optimal']):.0f}x ({len(saving['phase_optimal'])} targets)")
+        print(f"degrees 9-25, copies canonical / alternation:   median {np.median(saving['alternation']):.1f}x")
+        print(f"degrees 9-25, copies canonical / best of 8:     median {np.median(saving['random8']):.1f}x")
+        ratio = [(copies(r, "canonical") / copies(r, "phase_optimal"))
+                 / (r["sets"]["canonical"]["summed_phase"] / r["sets"]["phase_optimal"]["summed_phase"]) ** 2
+                 for r in low if copies(r, "phase_optimal") and copies(r, "canonical")]
+        print(f"degrees 9-25, simulated saving / saving predicted by eq. (6): median {np.median(ratio):.1f}")
+        fewest = canonical_most = counted = 0
+        for r in cases:
+            tested = {name: copies(r, name) for name in TESTED if copies(r, name)}
+            if "canonical" not in tested or "phase_optimal" not in tested:
+                continue
+            counted += 1
+            fewest += tested["phase_optimal"] <= min(tested.values())
+            canonical_most += tested["canonical"] >= max(tested.values())
+        print(f"phase-optimal needs the fewest copies of the tested root choices: {fewest} of {counted}")
+        print(f"canonical needs the most copies of the tested root choices: {canonical_most} of {counted}")
+        values = [copies(r, name) for r in cases for name in TESTED if copies(r, name)]
+        print(f"copies range: {min(values):.2g} to {max(values):.2g}")
     protocol = max(e["protocol_error"] for r in cases for e in r["sets"].values())
-    print(f"exact circuit vs p(psi_j) p(psi_k): max deviation {protocol:.1e}")
+    print(f"\nexact circuit vs p(psi_j) p(psi_k): max deviation {protocol:.1e}")
 
 
 def appendix(table2_numbers: dict) -> None:
